@@ -158,45 +158,6 @@ Analyzes an uploaded MRI image
 - Flask-CORS is already configured in `app.py`
 - If issues persist, check browser console for specific errors
 
-## Security Considerations
-
-1. **Input Validation**
-   - File type checking (images only)
-   - File size limits (16MB max)
-   - Filename sanitization
-
-2. **Production Deployment**
-   - Use a production WSGI server (Gunicorn, uWSGI)
-   - Enable HTTPS
-   - Implement user authentication
-   - Add rate limiting
-   - Store patient data securely
-   - Maintain audit logs
-
-3. **Example Production Setup**
-   ```bash
-   pip install gunicorn
-   gunicorn -w 4 -b 0.0.0.0:5000 app:app
-   ```
-
-## Performance Optimization
-
-- Model is loaded once at server startup
-- Images are preprocessed efficiently
-- Predictions run without verbose output (faster)
-- Temporary files are cleaned up immediately
-
-## Future Enhancements
-
-- User authentication and role-based access
-- Patient record integration
-- Multi-image batch processing
-- Statistical analysis dashboard
-- Export reports in PDF format
-- Integration with DICOM image viewers
-- Model version management
-- Feedback mechanism for continuous improvement
-
 ## License
 See LICENSE file in the project root
 
