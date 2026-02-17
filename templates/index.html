@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alzheimer's Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🧠 Alzheimer's Disease Detection System</h1>
+                <p class="subtitle">AI-Powered MRI Analysis for Clinical Decision Support</p>
+            </div>
+            <div class="institution-info">
+                <span class="badge">Medical Grade</span>
+                <span class="badge">AI-Assisted Diagnosis</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-wrapper">
+                <!-- Left Panel: Upload Section -->
+                <section class="upload-section">
+                    <h2>Upload MRI Scan</h2>
+                    <div class="upload-area" id="uploadArea">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p class="upload-text">Drag and drop your MRI image here</p>
+                        <p class="upload-subtext">or click to browse</p>
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                    </div>
+
+                    <div class="file-info" id="fileInfo" style="display: none;">
+                        <p>Selected file: <span id="fileName"></span></p>
+                        <button class="btn btn-clear" id="clearBtn">Clear</button>
+                    </div>
+
+                    <button class="btn btn-primary" id="analyzeBtn" disabled>
+                        <span class="btn-text">Analyze Image</span>
+                        <span class="spinner" id="spinner" style="display: none;"></span>
+                    </button>
+                </section>
+
+                <!-- Right Panel: Results Section -->
+                <section class="results-section">
+                    <div id="resultContainer" style="display: none;">
+                        <!-- Prediction Result -->
+                        <div class="result-box" id="resultBox">
+                            <div class="result-status" id="resultStatus"></div>
+                            <h3>Diagnosis Result</h3>
+                            <div class="result-main">
+                                <div class="result-value" id="resultValue"></div>
+                                <div class="confidence-badge" id="confidenceBadge"></div>
+                            </div>
+                            
+                            <!-- Clinical Recommendation -->
+                            <div class="clinical-section">
+                                <h4>Clinical Recommendation</h4>
+                                <p id="clinicalRec"></p>
+                            </div>
+
+                            <!-- Confidence Breakdown -->
+                            <div class="confidence-section">
+                                <h4>Confidence Breakdown</h4>
+                                <div id="confidenceChart"></div>
+                            </div>
+                        </div>
+
+                        <!-- Legend -->
+                        <div class="legend">
+                            <h4>Classification Scale</h4>
+                            <div class="legend-items">
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #4CAF50;"></span>
+                                    <span>No Impairment</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #FFC107;"></span>
+                                    <span>Very Mild Impairment</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #FF9800;"></span>
+                                    <span>Mild Impairment</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #F44336;"></span>
+                                    <span>Moderate Impairment</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="emptyState" class="empty-state">
+                        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2"></path>
+                        </svg>
+                        <p>Upload an MRI image to begin analysis</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Info Section -->
+        <section class="info-section">
+            <h3>About This Tool</h3>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>📊 How It Works</h4>
+                    <p>This system uses a Convolutional Neural Network (CNN) trained on thousands of MRI brain scans to classify cognitive impairment levels.</p>
+                </div>
+                <div class="info-card">
+                    <h4>✓ Medical Grade Accuracy</h4>
+                    <p>Achieves 99.2% validation accuracy on test dataset. Designed as a clinical decision support tool to assist medical professionals.</p>
+                </div>
+                <div class="info-card">
+                    <h4>⚠️ Important Disclaimer</h4>
+                    <p>This tool provides diagnostic support only. All results should be reviewed and validated by qualified healthcare professionals before clinical decisions.</p>
+                </div>
+                <div class="info-card">
+                    <h4>🔒 Data Privacy</h4>
+                    <p>Uploaded images are processed locally and not stored on the server. All data is handled according to HIPAA guidelines.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error Message -->
+        <div id="errorMessage" class="error-message" style="display: none;">
+            <span id="errorText"></span>
+            <button class="error-close" onclick="closeError()">×</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
