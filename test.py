@@ -1,4 +1,20 @@
+"""
+Comprehensive Model Evaluation Script
+--------------------------------------
+Performs a full, deterministic evaluation of the trained CNN model on the
+entire test set. For each class folder it predicts every image, then produces:
+  - Per-class accuracy breakdown
+  - scikit-learn classification report (precision, recall, F1-score)
+  - Confusion matrix heatmap (saved as final_confusion_matrix.png)
+  - evaluation_results.json  (consumed by generate_figures.py)
+
+Usage:
+    python3 test.py
+    # When prompted, press Enter to test ALL images or enter a number to limit per class.
+"""
+
 import os
+import json
 # Silence TensorFlow startup logs
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
 os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
@@ -16,6 +32,10 @@ TEST_DATA_PATH = 'mri_images/test'
 IMG_SIZE = 128
 # IMPORTANT: These must match the training order exactly
 CLASS_LABELS = ['Mild Impairment', 'Moderate Impairment', 'No Impairment', 'Very Mild Impairment']
+
+# Auto-download dataset from Kaggle if not present
+from setup_dataset import ensure_dataset
+ensure_dataset()
 
 def load_and_preprocess_image(path):
     """Helper to load and resize images for the dataset pipeline."""
@@ -154,6 +174,19 @@ def run_comprehensive_validation():
     save_path = 'final_confusion_matrix.png'
     plt.savefig(save_path)
     print(f"[OK] Graph saved to '{save_path}'")
+
+    # 6. Save evaluation results for figure generation
+    eval_data = {
+        'y_true': [int(v) for v in all_true_labels],
+        'y_pred': [int(v) for v in all_pred_labels],
+        'class_labels': CLASS_LABELS,
+        'accuracy': global_accuracy,
+        'total_images': total_images,
+        'processing_time': processing_time,
+    }
+    with open('evaluation_results.json', 'w') as f:
+        json.dump(eval_data, f, indent=2)
+    print("[OK] Evaluation results saved to 'evaluation_results.json'")
 
 if __name__ == "__main__":
     run_comprehensive_validation()

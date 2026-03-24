@@ -1,4 +1,5 @@
 import os
+import json
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
 os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
 
@@ -14,6 +15,10 @@ BATCH_SIZE = 32                   # The model will learn by looking at images in
 EPOCHS = 100                      # An epoch is one full pass through the entire training dataset.
 NUM_CLASSES = 4                   # The number of categories (e.g., No Impairment, Mild, etc.).
 INPUT_SHAPE = (IMG_SIZE, IMG_SIZE, 1) # Defines the shape: 128x128 pixels, 1 color channel (grayscale).
+
+# Auto-download dataset from Kaggle if not present
+from setup_dataset import ensure_dataset
+ensure_dataset()
 
 # --- 2. Data Loading ---
 def create_dataset(subset):
@@ -103,7 +108,7 @@ training_callbacks = [
 ]
 
 print("\n> Starting model training...")
-model.fit(
+history = model.fit(
     train_dataset,
     validation_data=validation_dataset,
     epochs=EPOCHS,
@@ -111,6 +116,13 @@ model.fit(
     callbacks=training_callbacks     # Use our smart callbacks.
 )
 
-# --- 6. Save Final Model ---
+# --- 6. Save Final Model & Training History ---
 model.save('trained_model.keras')
 print("\n> Model training complete and saved as trained_model.keras")
+
+# Save training history for figure generation
+hist_data = {k: [float(v) for v in vals] for k, vals in history.history.items()}
+with open('training_history.json', 'w') as f:
+    json.dump(hist_data, f, indent=2)
+print("> Training history saved to training_history.json")
+

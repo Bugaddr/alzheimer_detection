@@ -1,3 +1,18 @@
+"""
+Quick Random Prediction Smoke Test
+------------------------------------
+A lightweight sanity-check script that picks N random images from random
+class folders, predicts each one individually, and prints whether the
+prediction was correct. Useful for rapid spot-checking during development.
+
+Unlike test.py, this script does NOT generate scientific metrics (no
+classification report, no confusion matrix, no saved outputs).
+
+Usage:
+    python3 test2.py
+    # Enter the number of random tests to perform when prompted.
+"""
+
 # --- Step 0: Import Necessary Libraries ---
 # We import the tools needed to run our prediction script.
 
