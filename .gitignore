@@ -18,21 +18,19 @@ trained_model.keras
 mri_images/
 
 # Generated outputs
-training_history.json
-evaluation_results.json
-final_confusion_matrix.png
+data/
 figures/
 
 # LaTeX build artifacts
-*.aux
-*.log
-*.out
-*.toc
-*.bbl
-*.blg
-*.synctex.gz
-*.fdb_latexmk
-*.fls
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
+paper/*.fdb_latexmk
+paper/*.fls
 
 # Uploads
 uploads/

@@ -1,29 +1,3 @@
-"""
-Dataset Setup Utility
----------------------
-Downloads the Alzheimer's MRI dataset from Kaggle if it is not already
-present locally.  Uses `kagglehub` for authenticated, cached downloads.
-
-The dataset is: lukechugh/best-alzheimer-mri-dataset-99-accuracy
-
-After download the expected directory layout is:
-    mri_images/
-    ├── train/
-    │   ├── Mild Impairment/
-    │   ├── Moderate Impairment/
-    │   ├── No Impairment/
-    │   └── Very Mild Impairment/
-    └── test/
-        ├── Mild Impairment/
-        ├── Moderate Impairment/
-        ├── No Impairment/
-        └── Very Mild Impairment/
-
-Usage:
-    python3 setup_dataset.py          # standalone
-    import setup_dataset              # auto-runs on import
-"""
-
 import os
 import shutil
 

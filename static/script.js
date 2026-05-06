@@ -188,6 +188,9 @@ function displayResults(result) {
     
     // Scroll to results
     resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    // Activate chatbot with diagnosis context
+    showChatbot(result.predicted_class);
 }
 
 // Utility Functions
@@ -219,6 +222,103 @@ async function checkHealth() {
     } catch (error) {
         showError('Cannot connect to API server. Please ensure the server is running.');
     }
+}
+
+// ── Chatbot ─────────────────────────────────────────────────
+let currentDiagnosis = '';
+const chatToggle = document.getElementById('chatToggle');
+const chatPanel = document.getElementById('chatPanel');
+const chatClose = document.getElementById('chatClose');
+const chatMessages = document.getElementById('chatMessages');
+const chatForm = document.getElementById('chatForm');
+const chatInputField = document.getElementById('chatInput');
+const chatBadge = document.getElementById('chatBadge');
+const chatbot = document.getElementById('chatbot');
+
+// Toggle panel
+chatToggle.addEventListener('click', () => {
+    const isOpen = chatPanel.style.display !== 'none';
+    chatPanel.style.display = isOpen ? 'none' : 'flex';
+    if (!isOpen) chatBadge.style.display = 'none';
+});
+
+chatClose.addEventListener('click', () => {
+    chatPanel.style.display = 'none';
+});
+
+// Suggestion buttons
+document.querySelectorAll('.suggestion-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        sendChatMessage(btn.dataset.msg);
+    });
+});
+
+// Form submit
+chatForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const msg = chatInputField.value.trim();
+    if (msg) sendChatMessage(msg);
+});
+
+function addChatMessage(text, sender) {
+    const div = document.createElement('div');
+    div.className = `chat-msg ${sender}`;
+    // Render **bold** for bot messages
+    if (sender === 'bot') {
+        div.innerHTML = text
+            .replace(/\*\*(.+?)\*\*/g, '<span class="msg-bold">$1</span>')
+            .replace(/\n/g, '<br>');
+    } else {
+        div.textContent = text;
+    }
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function showTyping() {
+    const div = document.createElement('div');
+    div.className = 'chat-typing';
+    div.id = 'typingIndicator';
+    div.innerHTML = '<span></span><span></span><span></span>';
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function removeTyping() {
+    const el = document.getElementById('typingIndicator');
+    if (el) el.remove();
+}
+
+async function sendChatMessage(message) {
+    addChatMessage(message, 'user');
+    chatInputField.value = '';
+    showTyping();
+
+    try {
+        const response = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message, diagnosis: currentDiagnosis })
+        });
+        const data = await response.json();
+        removeTyping();
+        addChatMessage(data.reply, 'bot');
+    } catch (err) {
+        removeTyping();
+        addChatMessage("Sorry, I couldn't process that. Please try again.", 'bot');
+    }
+}
+
+function showChatbot(diagnosis) {
+    currentDiagnosis = diagnosis;
+    chatbot.style.display = 'block';
+    chatBadge.style.display = 'flex';
+    // Clear previous messages
+    chatMessages.innerHTML = '';
+    addChatMessage(
+        `Hi there! 👋 I'm MediBot. Your scan result is **${diagnosis}**.\n\nI can help you understand what this means in simple terms. Ask me anything, or tap a suggestion below!`,
+        'bot'
+    );
 }
 
 // Initialize

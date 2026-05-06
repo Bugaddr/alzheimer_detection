@@ -138,6 +138,50 @@
         </div>
     </div>
 
+    <!-- Chatbot Widget -->
+    <div id="chatbot" class="chatbot-widget" style="display: none;">
+        <button class="chatbot-toggle" id="chatToggle" title="Ask about your results">
+            <svg class="chat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span class="chat-badge" id="chatBadge">1</span>
+        </button>
+
+        <div class="chatbot-panel" id="chatPanel" style="display: none;">
+            <div class="chatbot-header">
+                <div class="chatbot-header-info">
+                    <div class="chatbot-avatar">🧠</div>
+                    <div>
+                        <h4>MediBot</h4>
+                        <span class="chatbot-status">Online · Ready to help</span>
+                    </div>
+                </div>
+                <button class="chatbot-close" id="chatClose">×</button>
+            </div>
+
+            <div class="chatbot-messages" id="chatMessages">
+                <!-- Messages appear here -->
+            </div>
+
+            <div class="chatbot-suggestions" id="chatSuggestions">
+                <button class="suggestion-btn" data-msg="What does my result mean?">What does my result mean?</button>
+                <button class="suggestion-btn" data-msg="What should I do next?">What should I do next?</button>
+                <button class="suggestion-btn" data-msg="What lifestyle changes help?">Lifestyle tips</button>
+                <button class="suggestion-btn" data-msg="How accurate is this?">How accurate?</button>
+                <button class="suggestion-btn" data-msg="Should I be worried?">Should I worry?</button>
+            </div>
+
+            <form class="chatbot-input" id="chatForm">
+                <input type="text" id="chatInput" placeholder="Ask about your results..." autocomplete="off">
+                <button type="submit" class="chat-send-btn" title="Send">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

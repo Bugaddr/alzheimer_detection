@@ -1,18 +1,3 @@
-"""
-Comprehensive Model Evaluation Script
---------------------------------------
-Performs a full, deterministic evaluation of the trained CNN model on the
-entire test set. For each class folder it predicts every image, then produces:
-  - Per-class accuracy breakdown
-  - scikit-learn classification report (precision, recall, F1-score)
-  - Confusion matrix heatmap (saved as final_confusion_matrix.png)
-  - evaluation_results.json  (consumed by generate_figures.py)
-
-Usage:
-    python3 test.py
-    # When prompted, press Enter to test ALL images or enter a number to limit per class.
-"""
-
 import os
 import json
 # Silence TensorFlow startup logs
@@ -162,6 +147,7 @@ def run_comprehensive_validation():
     print(report)
 
     # 5. Save Confusion Matrix
+    os.makedirs('figures', exist_ok=True)
     print("[INFO] Saving Confusion Matrix Graph...")
     cm = confusion_matrix(all_true_labels, all_pred_labels)
 
@@ -171,11 +157,12 @@ def run_comprehensive_validation():
     plt.ylabel('True Label')
     plt.title(f'Confusion Matrix (Accuracy: {global_accuracy:.2f}%)')
 
-    save_path = 'final_confusion_matrix.png'
-    plt.savefig(save_path)
+    save_path = 'figures/confusion_matrix.png'
+    plt.savefig(save_path, bbox_inches='tight', facecolor='white')
     print(f"[OK] Graph saved to '{save_path}'")
 
     # 6. Save evaluation results for figure generation
+    os.makedirs('data', exist_ok=True)
     eval_data = {
         'y_true': [int(v) for v in all_true_labels],
         'y_pred': [int(v) for v in all_pred_labels],
@@ -184,9 +171,9 @@ def run_comprehensive_validation():
         'total_images': total_images,
         'processing_time': processing_time,
     }
-    with open('evaluation_results.json', 'w') as f:
+    with open('data/evaluation_results.json', 'w') as f:
         json.dump(eval_data, f, indent=2)
-    print("[OK] Evaluation results saved to 'evaluation_results.json'")
+    print("[OK] Evaluation results saved to 'data/evaluation_results.json'")
 
 if __name__ == "__main__":
     run_comprehensive_validation()

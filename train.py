@@ -121,8 +121,9 @@ model.save('trained_model.keras')
 print("\n> Model training complete and saved as trained_model.keras")
 
 # Save training history for figure generation
+os.makedirs('data', exist_ok=True)
 hist_data = {k: [float(v) for v in vals] for k, vals in history.history.items()}
-with open('training_history.json', 'w') as f:
+with open('data/training_history.json', 'w') as f:
     json.dump(hist_data, f, indent=2)
-print("> Training history saved to training_history.json")
+print("> Training history saved to data/training_history.json")
 
